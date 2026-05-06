@@ -2,8 +2,10 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
 import yt_dlp
 import os
+from dotenv import load_dotenv
 
-BOT_TOKEN = "8775404905:AAHaiQHXdwPPpWcAJzCV2u88Hoy6hPLZOC4"
+load_dotenv()
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 async def download_fb(update: Update, context: ContextTypes.DEFAULT_TYPE):
     url = update.message.text
